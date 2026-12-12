@@ -1,0 +1,5 @@
+32
+yes
+no
+yes
+yes

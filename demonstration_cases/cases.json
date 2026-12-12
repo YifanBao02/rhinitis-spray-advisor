@@ -1,0 +1,103 @@
+[
+  {
+    "case": "01_avoid_sleepiness",
+    "title": "Preference for avoiding sleepiness",
+    "answers": [
+      "28",
+      "yes",
+      "no",
+      "yes",
+      "no",
+      "neither",
+      "neither",
+      "no",
+      "no",
+      "no",
+      "yes",
+      "drowsiness"
+    ],
+    "expected_code": "compare",
+    "actual_patient_output": "Flonase may suit your preference to avoid sleepiness. Astepro is another option, but it may make you sleepy.\n\nYou could consider:\n- Flonase Allergy Relief\n- Astepro Allergy\n\nBefore using Flonase:\n- Read and follow the package instructions. If symptoms do not improve within 7 days, stop and ask a doctor.\n- Stop and ask a doctor for new vision changes, a constant whistling sound in your nose,\n  severe or frequent nosebleeds, or new severe facial pain or thick nasal discharge.\n- If you have an allergic reaction to this product, stop using it and seek medical help right away.\n- Stop and ask a doctor if you have, or come into contact with someone who has, chickenpox, measles or tuberculosis.\n- After 6 months of daily use, ask a doctor whether you can continue.\nFull package information:\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b6134ba0-b70a-4eac-9a82-cef64b242c1d\n\nBefore using Astepro:\n- It may make you sleepy. Avoid alcohol and be careful when driving or using machinery.\n- Sedatives and tranquilizers may increase sleepiness.\n- Stop and ask a doctor if you have an allergic reaction or severe or frequent nosebleeds.\n- Read and follow all package instructions.\nFull package information:\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e0640846-19a6-7f79-e053-2995a90a8176\n\nThese suggestions use only the answers you provided; they do not guarantee a medicine is safe for you.\nThis class project has not been tested in patient care. Read the label and ask a pharmacist if you are unsure.",
+    "passed": true
+  },
+  {
+    "case": "02_decline_steroid",
+    "title": "Does not want a steroid spray",
+    "answers": [
+      "24",
+      "yes",
+      "no",
+      "yes",
+      "no",
+      "neither",
+      "neither",
+      "no",
+      "no",
+      "no",
+      "no"
+    ],
+    "expected_code": "option",
+    "actual_patient_output": "Of the two sprays compared here, Astepro is the option that fits your answers. See the reasons below.\n\nYou could consider:\n- Astepro Allergy\n\nReasons:\n- Flonase contains a steroid, which you said you would prefer not to use.\n\nBefore using Astepro:\n- It may make you sleepy. Avoid alcohol and be careful when driving or using machinery.\n- Sedatives and tranquilizers may increase sleepiness.\n- Stop and ask a doctor if you have an allergic reaction or severe or frequent nosebleeds.\n- Read and follow all package instructions.\nFull package information:\nhttps://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e0640846-19a6-7f79-e053-2995a90a8176\n\nThese suggestions use only the answers you provided; they do not guarantee a medicine is safe for you.\nThis class project has not been tested in patient care. Read the label and ask a pharmacist if you are unsure.",
+    "passed": true
+  },
+  {
+    "case": "03_allergy_both",
+    "title": "Known allergy to both products",
+    "answers": [
+      "40",
+      "yes",
+      "no",
+      "yes",
+      "no",
+      "both"
+    ],
+    "expected_code": "no-option",
+    "actual_patient_output": "Do not use either spray because of the allergies you reported. Ask a pharmacist about other options.\n\nReasons:\n- You reported allergies to both sprays or their ingredients. Do not use either product.",
+    "passed": true
+  },
+  {
+    "case": "04_pregnant",
+    "title": "Pregnant or breastfeeding",
+    "answers": [
+      "32",
+      "yes",
+      "no",
+      "yes",
+      "yes"
+    ],
+    "expected_code": "consult",
+    "actual_patient_output": "- Because you are pregnant or breastfeeding, ask a healthcare professional before using either spray.",
+    "passed": true
+  },
+  {
+    "case": "05_eye_history_unknown",
+    "title": "Unsure about glaucoma or cataracts",
+    "answers": [
+      "45",
+      "yes",
+      "no",
+      "yes",
+      "no",
+      "neither",
+      "neither",
+      "unknown",
+      "no",
+      "no"
+    ],
+    "expected_code": "clarify",
+    "actual_patient_output": "We need a little more information before suggesting a spray. See the unanswered items below.\n\nReasons:\n- Please check any history of glaucoma or cataracts.",
+    "passed": true
+  },
+  {
+    "case": "06_already_using_medicine",
+    "title": "Already using allergy medicine",
+    "answers": [
+      "35",
+      "yes",
+      "yes"
+    ],
+    "expected_code": "current-treatment-review",
+    "actual_patient_output": "You are already using allergy medicine. This tool is for initial selection only. Ask a pharmacist before adding or changing medicines.",
+    "passed": true
+  }
+]

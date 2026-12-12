@@ -1,0 +1,55 @@
+Synthetic case: Unsure about glaucoma or cataracts
+
+Answers (one per line):
+45
+yes
+no
+yes
+no
+neither
+neither
+unknown
+no
+no
+
+Program output:
+
+CHOOSING AN ALLERGY NASAL SPRAY
+For adults with diagnosed nasal allergies who are not currently using allergy medicine.
+This class project helps compare two sprays. It does not replace advice from a healthcare professional.
+Type one of the answers shown. Type unknown if you are not sure.
+
+Q1. How old are you? Enter your age in years, or unknown if you are not sure.
+> 
+Q2. Has a healthcare professional told you that you have nasal allergies, also called allergic rhinitis or hay fever?
+Please enter: yes no unknown
+> 
+Q3. Are you currently using any medicine for nasal allergies, including tablets or nasal sprays?
+Please enter: yes no unknown
+> 
+Q4. Are a blocked nose, runny nose, sneezing or an itchy nose bothering you now?
+Please enter: yes no unknown
+> 
+Q5. Are you pregnant or breastfeeding?
+Please enter: yes no unknown
+> 
+Q6. Have you ever had an allergic reaction to Flonase Allergy Relief, Astepro Allergy, or any of their ingredients? Enter fp for Flonase, az for Astepro, both, neither, or unknown.
+Please enter: fp az both neither unknown
+> 
+Q7. Any nose problems? Enter unhealed for an injury or surgery that has not healed; recent for recent sores inside your nose or nasal surgery; both; neither; or unknown.
+Please enter: unhealed recent both neither unknown
+> 
+Q8. Do you have, or have you ever had, glaucoma or cataracts?
+Please enter: yes no unknown
+> 
+Q9. Are you taking HIV medicine, a steroid medicine (inhaler, cream, tablet or spray), or ketoconazole tablets?
+Please enter: yes no unknown
+> 
+Q10. Do you take sleeping medicines, sedatives, tranquilizers or other medicines that may make you sleepy?
+Please enter: yes no unknown
+> 
+========== YOUR RESULT ==========
+We need a little more information before suggesting a spray. See the unanswered items below.
+
+Reasons:
+- Please check any history of glaucoma or cataracts.

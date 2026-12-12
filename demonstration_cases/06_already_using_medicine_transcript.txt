@@ -1,0 +1,24 @@
+Synthetic case: Already using allergy medicine
+
+Answers (one per line):
+35
+yes
+yes
+
+Program output:
+
+CHOOSING AN ALLERGY NASAL SPRAY
+For adults with diagnosed nasal allergies who are not currently using allergy medicine.
+This class project helps compare two sprays. It does not replace advice from a healthcare professional.
+Type one of the answers shown. Type unknown if you are not sure.
+
+Q1. How old are you? Enter your age in years, or unknown if you are not sure.
+> 
+Q2. Has a healthcare professional told you that you have nasal allergies, also called allergic rhinitis or hay fever?
+Please enter: yes no unknown
+> 
+Q3. Are you currently using any medicine for nasal allergies, including tablets or nasal sprays?
+Please enter: yes no unknown
+> 
+========== YOUR RESULT ==========
+You are already using allergy medicine. This tool is for initial selection only. Ask a pharmacist before adding or changing medicines.

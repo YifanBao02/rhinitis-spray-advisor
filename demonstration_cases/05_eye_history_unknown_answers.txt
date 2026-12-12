@@ -1,0 +1,10 @@
+45
+yes
+no
+yes
+no
+neither
+neither
+unknown
+no
+no

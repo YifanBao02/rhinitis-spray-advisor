@@ -1,0 +1,1688 @@
+{
+  "version": "2.2-patient-output-optional-debug",
+  "scope": "Implementation verification only; finite submodels are exhaustive, not every possible input combination.",
+  "focused_count": 53,
+  "focused_cases": [
+    {
+      "name": "default preference",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "compare",
+        "primary": "fp",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "compare",
+        "primary": "fp",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "prioritize speed",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "fast"
+      },
+      "expected": {
+        "code": "compare",
+        "primary": "az",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "compare",
+        "primary": "az",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "avoid drowsiness",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "drowsiness"
+      },
+      "expected": {
+        "code": "compare",
+        "primary": "fp",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "compare",
+        "primary": "fp",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "conflicting priorities",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "both"
+      },
+      "expected": {
+        "code": "compare",
+        "primary": "none",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "compare",
+        "primary": "none",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "unknown preference allowed",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "unknown"
+      },
+      "expected": {
+        "code": "compare",
+        "primary": "none",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "compare",
+        "primary": "none",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "undecided on steroid",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "unknown",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "compare",
+        "primary": "none",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "compare",
+        "primary": "none",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "decline steroid",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "no",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "option",
+        "primary": "none",
+        "options": [
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "option",
+        "primary": "none",
+        "options": [
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "removed Q13 no is ignored",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither",
+        "az-warning": "no"
+      },
+      "expected": {
+        "code": "compare",
+        "primary": "fp",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "compare",
+        "primary": "fp",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "removed Q13 unknown is ignored",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither",
+        "az-warning": "unknown"
+      },
+      "expected": {
+        "code": "compare",
+        "primary": "fp",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "compare",
+        "primary": "fp",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "FP allergy only",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "fp",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "option",
+        "primary": "none",
+        "options": [
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "option",
+        "primary": "none",
+        "options": [
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "AZ allergy only",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "az",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "option",
+        "primary": "none",
+        "options": [
+          "fp"
+        ]
+      },
+      "actual": {
+        "code": "option",
+        "primary": "none",
+        "options": [
+          "fp"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "both allergies",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "both",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "no-option",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "no-option",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "17 boundary",
+      "inputs": {
+        "age": 17,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "outside-scope",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "outside-scope",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "18 boundary",
+      "inputs": {
+        "age": 18,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "compare",
+        "primary": "fp",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "compare",
+        "primary": "fp",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "no diagnosis",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "no",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "outside-scope",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "outside-scope",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "current treatment excluded",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "yes",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "current-treatment-review",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "current-treatment-review",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "no symptoms",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "no",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "no-new-medicine",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "no-new-medicine",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "pregnancy",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "yes",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "unhealed injury",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "unhealed",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "recent ulcers/surgery",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "recent",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "both nasal conditions",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "both",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "eye history",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "yes",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "label-listed co-medication",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "yes",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "sedative policy",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "yes",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "review overrides another unknown",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "yes",
+        "interacting-meds": "no",
+        "sedative": "unknown",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "known risk overrides priority",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "yes",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "fast"
+      },
+      "expected": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "consult",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit unknown: age",
+      "inputs": {
+        "age": "unknown",
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "missing input: age",
+      "inputs": {
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit unknown: diagnosed",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "unknown",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "missing input: diagnosed",
+      "inputs": {
+        "age": 28,
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit unknown: current",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "unknown",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "missing input: current",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit unknown: symptoms",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "unknown",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "missing input: symptoms",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit unknown: pregnant",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "unknown",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "missing input: pregnant",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit unknown: allergy",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "unknown",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "missing input: allergy",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit unknown: nose",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "unknown",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "missing input: nose",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit unknown: eyes",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "unknown",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "missing input: eyes",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit unknown: interacting-meds",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "unknown",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "missing input: interacting-meds",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit unknown: sedative",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "unknown",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "missing input: sedative",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit unknown: steroid",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "unknown",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "compare",
+        "primary": "none",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "compare",
+        "primary": "none",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "missing input: steroid",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "explicit unknown: priority",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "unknown"
+      },
+      "expected": {
+        "code": "compare",
+        "primary": "none",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "actual": {
+        "code": "compare",
+        "primary": "none",
+        "options": [
+          "fp",
+          "az"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "missing input: priority",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "off-path risk after no symptoms",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "no",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "yes",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "no-new-medicine",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "no-new-medicine",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "off-path diagnosis after age unknown",
+      "inputs": {
+        "age": "unknown",
+        "diagnosed": "no",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "no",
+        "allergy": "neither",
+        "nose": "neither",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    },
+    {
+      "name": "off-path risk after pregnancy unknown",
+      "inputs": {
+        "age": 28,
+        "diagnosed": "yes",
+        "current": "no",
+        "symptoms": "yes",
+        "pregnant": "unknown",
+        "allergy": "neither",
+        "nose": "unhealed",
+        "eyes": "no",
+        "interacting-meds": "no",
+        "sedative": "no",
+        "steroid": "yes",
+        "priority": "neither"
+      },
+      "expected": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "actual": {
+        "code": "clarify",
+        "primary": "none",
+        "options": []
+      },
+      "passed": true
+    }
+  ],
+  "exhaustive_screening_combinations": 2025,
+  "exhaustive_preference_combinations": 45,
+  "clinical_engine_checks": 2123,
+  "interactive_count": 14,
+  "interactive_process_runs": 28,
+  "interactive_cases": [
+    {
+      "name": "normal first selection",
+      "code": "compare",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "decline steroids skips priorities",
+      "code": "option",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "conflicting preferences",
+      "code": "compare",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "underage short circuit",
+      "code": "outside-scope",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "unknown age short circuit",
+      "code": "clarify",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "no diagnosis",
+      "code": "outside-scope",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "already using medicine",
+      "code": "current-treatment-review",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "no symptoms",
+      "code": "no-new-medicine",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "pregnant short circuit",
+      "code": "consult",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "allergic to both",
+      "code": "no-option",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "only FP skips priorities",
+      "code": "option",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "only AZ skips steroid preference",
+      "code": "option",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "invalid age reprompt",
+      "code": "current-treatment-review",
+      "patient_and_debug_modes": true,
+      "passed": true
+    },
+    {
+      "name": "invalid choice reprompt",
+      "code": "current-treatment-review",
+      "patient_and_debug_modes": true,
+      "passed": true
+    }
+  ],
+  "label_knowledge_items_covered": 12,
+  "label_knowledge_items_total": 12,
+  "rules_observed_in_batch": [
+    "apply-label-check",
+    "both-products-allergy",
+    "clarify-screening",
+    "current-treatment-outside",
+    "decline-fp",
+    "eligible-az",
+    "eligible-fp",
+    "enter-preferences",
+    "identify-unknown",
+    "missing-priority-batch",
+    "missing-steroid-batch",
+    "no-current-symptoms",
+    "no-option-preferences",
+    "one-az",
+    "one-fp",
+    "outside-age",
+    "outside-diagnosis",
+    "report-result",
+    "require-age",
+    "require-allergy",
+    "require-current",
+    "require-diagnosis",
+    "require-label-screen",
+    "require-pregnancy",
+    "require-symptoms",
+    "review-before-selection",
+    "two-options"
+  ],
+  "rules_not_observed_in_batch": [
+    "ask-priorities",
+    "ask-steroid",
+    "collect-initial"
+  ],
+  "total_rules": 30,
+  "passed": true
+}
